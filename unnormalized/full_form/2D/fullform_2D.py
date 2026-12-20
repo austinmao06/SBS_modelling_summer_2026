@@ -137,7 +137,7 @@ def fullform_2D(d=d, diffraction=True, focusing=True, radial_pump = True, radial
     ########################################################################################################################################
     radial_seed_gaussian = np.exp(-(rad/w0)**2) if radial_seed else np.ones(Nrad)
     zeta_gaussian = np.exp(-np.abs(zeta/sigma)**b_exp)
-    phase_term = np.exp(1j*kL*rad**2/(2*F)) if focusing else np.ones(Nrad)
+    phase_term = np.exp(-1j*kL*rad**2/(2*F)) if focusing else np.ones(Nrad)
     radial_pump_gaussian = np.exp(-(rad/p_sigma)**4) if radial_pump else np.ones(Nrad)
 
     a_curr = a0 * radial_pump_gaussian[None, :] * np.ones((Nzeta, 1), dtype=complex)                 #full-grid working arrays
@@ -212,7 +212,7 @@ def fullform_2D(d=d, diffraction=True, focusing=True, radial_pump = True, radial
     AM[1, :]   = 1 + AK2      # main  diagonal
     AM[2, :-1] = -AK1[1:]     # lower diagonal — note the shift
 
-    BK1 = np.conj(AK1); BK2 = np.conj(AK2); BK3 = np.conj(AK3); BM = np.conj(AM)
+    BK1 = AK1; BK2 = AK2; BK3 = AK3; BM = AM     # seed diffracts with the same sign as the pump
 
     #IMEX coupling linear operator
 
@@ -532,8 +532,8 @@ z_focus       = time_to_focus * c_light / n          # analytical waist location
 if SHOW_PHASEFRONTS:
     K_vis = 2*np.pi*N_FRONTS/(dist[-1] - dist[0])                      # scaled carrier (rad/m)
     b_zr  = b[:, zi, :].T                                              # (Nrad, Ntau), same layout as intensities
-    # total field ~ conj(b) e^{i k z} (b solves the conjugate paraxial equation), so psi = K_vis*z - arg(b)
-    e_psi = np.exp(1j*K_vis*dist)[None, :] * np.conj(b_zr) / np.maximum(np.abs(b_zr), 1e-300)
+    # total field ~ b e^{i k z} (z = distance travelled by the seed), so psi = K_vis*z + arg(b)
+    e_psi = np.exp(1j*K_vis*dist)[None, :] * b_zr / np.maximum(np.abs(b_zr), 1e-300)
     lit   = intensities >= FRONT_MIN_I*intensities.max(axis=0, keepdims=True)
     crest = np.where(lit & (e_psi.real > 0), e_psi.imag, np.nan)       # sin(psi) = 0 with cos(psi) > 0 -> psi = 2*pi*m
 

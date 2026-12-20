@@ -35,7 +35,7 @@ Substituting the cylindrical operator into the optical equations (the acoustic e
 
 $$2\frac{\partial a}{\partial \zeta} + \frac{n}{c}\frac{\partial a}{\partial \tau} - \frac{i}{2k_a}\left(\frac{\partial^2 a}{\partial r^2} + \frac{1}{r}\frac{\partial a}{\partial r} + \frac{1}{r^2}\frac{\partial^2 a}{\partial \theta^2}\right) = -k_{norm}bf$$
 
-$$\frac{n}{c}\frac{\partial b}{\partial \tau} + \frac{i}{2k_b}\left(\frac{\partial^2 b}{\partial r^2} + \frac{1}{r}\frac{\partial b}{\partial r} + \frac{1}{r^2}\frac{\partial^2 b}{\partial \theta^2}\right) = k_{norm}af^*$$
+$$\frac{n}{c}\frac{\partial b}{\partial \tau} - \frac{i}{2k_b}\left(\frac{\partial^2 b}{\partial r^2} + \frac{1}{r}\frac{\partial b}{\partial r} + \frac{1}{r^2}\frac{\partial^2 b}{\partial \theta^2}\right) = k_{norm}af^*$$
 
 $$\frac{2}{\Gamma_B}\left(\frac{\partial f}{\partial \tau} + \frac{c}{n}\frac{\partial f}{\partial \zeta}\right) + (1-i\delta)f = gab^*$$
 
@@ -52,6 +52,6 @@ Applying:
 
 $$\boxed{2\frac{\partial a}{\partial \zeta} - \frac{i}{2k_L}\left(\frac{\partial^2 a}{\partial r^2} + \frac{1}{r}\frac{\partial a}{\partial r}\right) = -k_{norm}bf}$$
 
-$$\boxed{\frac{n}{c}\frac{\partial b}{\partial \tau} + \frac{i}{2k_L}\left(\frac{\partial^2 b}{\partial r^2} + \frac{1}{r}\frac{\partial b}{\partial r}\right) = k_{norm}af^*}$$
+$$\boxed{\frac{n}{c}\frac{\partial b}{\partial \tau} - \frac{i}{2k_L}\left(\frac{\partial^2 b}{\partial r^2} + \frac{1}{r}\frac{\partial b}{\partial r}\right) = k_{norm}af^*}$$
 
 $$\boxed{\frac{2c}{n\Gamma_B}\frac{\partial f}{\partial \zeta} + (1-i\delta)f = gab^*}$$

@@ -74,7 +74,7 @@ The tridiagonal system can be solved directly with NumPy.
 
 **Full equation**
 
-$$\frac{\partial b}{\partial \tau} = -\frac{ic}{2k_L n}\left(\frac{\partial^2 b}{\partial r^2} + \frac{1}{r}\frac{\partial b}{\partial r}\right) + \frac{c k_{norm}}{n}af^*$$
+$$\frac{\partial b}{\partial \tau} = \frac{ic}{2k_L n}\left(\frac{\partial^2 b}{\partial r^2} + \frac{1}{r}\frac{\partial b}{\partial r}\right) + \frac{c k_{norm}}{n}af^*$$
 
 **Taylor Expansion Discretization of Diffraction Operator**
 
@@ -92,7 +92,7 @@ $$\frac{1}{r}\frac{\partial b}{\partial r} = \frac{b_{r+dr} - b_{r-dr}}{2r dr}$$
 
 **Diffraction operator $D$**
 
-$$D \equiv \frac{\partial b}{\partial \tau} = -\frac{ic}{2k_L n}\left[\left(\frac{1}{dr^2} + \frac{1}{2r dr}\right)b_{r+dr} + \left(\frac{1}{dr^2} - \frac{1}{2r dr}\right)b_{r-dr} - \frac{2}{dr^2}b_r\right]$$
+$$D \equiv \frac{\partial b}{\partial \tau} = \frac{ic}{2k_L n}\left[\left(\frac{1}{dr^2} + \frac{1}{2r dr}\right)b_{r+dr} + \left(\frac{1}{dr^2} - \frac{1}{2r dr}\right)b_{r-dr} - \frac{2}{dr^2}b_r\right]$$
 
 **Crank–Nicolson half-step.** Average $D$ over the old ($\tau$) and mid levels:
 
@@ -100,17 +100,17 @@ $$\frac{b_r^{mid} - b_r^{\tau}}{d\tau/2} = \frac{1}{2}\left[D(b^{mid}) + D(b^{\t
 
 Expanded:
 
-$$b_r^{mid} - b_r^{\tau} = -\frac{ic d\tau}{8k_L n}\left[\frac{2r+dr}{2r dr^2}(b_{r+dr}^{mid} + b_{r+dr}^{\tau}) + \frac{2r-dr}{2r dr^2}(b_{r-dr}^{mid} + b_{r-dr}^{\tau}) - \frac{2}{dr^2}(b_r^{mid} + b_r^{\tau})\right]$$
+$$b_r^{mid} - b_r^{\tau} = \frac{ic d\tau}{8k_L n}\left[\frac{2r+dr}{2r dr^2}(b_{r+dr}^{mid} + b_{r+dr}^{\tau}) + \frac{2r-dr}{2r dr^2}(b_{r-dr}^{mid} + b_{r-dr}^{\tau}) - \frac{2}{dr^2}(b_r^{mid} + b_r^{\tau})\right]$$
 
 **Linear equation for a general (interior) $r$.**
 
 $$b_{r-dr}^{mid}(-{}_bK_1) + b_r^{mid}(1 + {}_bK_2) + b_{r+dr}^{mid}(-{}_bK_3) = b_{r-dr}^{\tau}({}_bK_1) + b_r^{\tau}(1 - {}_bK_2) + b_{r+dr}^{\tau}({}_bK_3)$$
 
-$${}_bK_1 = -\frac{ic d\tau (2r - dr)}{16 r k_L n dr^2}$$
+$${}_bK_1 = \frac{ic d\tau (2r - dr)}{16 r k_L n dr^2}$$
 
-$${}_bK_2 = -\frac{ic d\tau}{4 k_L n dr^2}$$
+$${}_bK_2 = \frac{ic d\tau}{4 k_L n dr^2}$$
 
-$${}_bK_3 = -\frac{ic d\tau (2r + dr)}{16 r k_L n dr^2}$$
+$${}_bK_3 = \frac{ic d\tau (2r + dr)}{16 r k_L n dr^2}$$
 
 **Matrix form.** Unknown is the mid vector; the right side is built from the known $\tau$ level. Each coefficient depends on $r$, so it differs row to row. Rows shown are interior nodes ($r_0$ and $r_{Max}$ get separate boundary treatment).
 
@@ -195,19 +195,19 @@ $$\begin{pmatrix} 1+{}_aK_2 & -{}_aK_3 & & \cr & \ddots & \ddots & \cr & & \ddot
 
 ### Seed
 
-$$\frac{\partial b}{\partial \tau} = -\frac{ic}{2k_L n}\left(\frac{4}{dr^2}\right)(b_{r+dr} - b_r)$$
+$$\frac{\partial b}{\partial \tau} = \frac{ic}{2k_L n}\left(\frac{4}{dr^2}\right)(b_{r+dr} - b_r)$$
 
 **CN half-step.**
 
-$$\frac{b_r^{mid} - b_r^{\tau}}{d\tau/2} = \frac{1}{2}\left(-\frac{2ic}{k_L n dr^2}\right)(b_{r+dr}^{mid} + b_{r+dr}^{\tau} - b_r^{mid} - b_r^{\tau})$$
+$$\frac{b_r^{mid} - b_r^{\tau}}{d\tau/2} = \frac{1}{2}\left(\frac{2ic}{k_L n dr^2}\right)(b_{r+dr}^{mid} + b_{r+dr}^{\tau} - b_r^{mid} - b_r^{\tau})$$
 
-$$b_r^{mid} - b_r^{\tau} = -\frac{ic d\tau}{2k_L n dr^2}(b_{r+dr}^{mid} + b_{r+dr}^{\tau} - b_r^{mid} - b_r^{\tau})$$
+$$b_r^{mid} - b_r^{\tau} = \frac{ic d\tau}{2k_L n dr^2}(b_{r+dr}^{mid} + b_{r+dr}^{\tau} - b_r^{mid} - b_r^{\tau})$$
 
 $$(1 + {}_bK_2)b_r^{mid} + (-{}_bK_3)b_{r+dr}^{mid} = (1 - {}_bK_2)b_r^{\tau} + ({}_bK_3)b_{r+dr}^{\tau}$$
 
 $${}_bK_1 = 0$$
 
-$${}_bK_2 = {}_bK_3 = -\frac{ic d\tau}{2k_L n dr^2}$$
+$${}_bK_2 = {}_bK_3 = \frac{ic d\tau}{2k_L n dr^2}$$
 
 **In matrix form.**
  

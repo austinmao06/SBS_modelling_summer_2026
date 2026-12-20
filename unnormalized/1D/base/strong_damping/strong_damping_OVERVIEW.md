@@ -17,7 +17,7 @@ We justify this by assuming plane waves in the transverse direction, resulting i
 
 $$2\frac{\partial a}{\partial \zeta} + \frac{n}{c}\frac{\partial a}{\partial \tau} - \frac{i}{2k_a}\nabla_T^2 a = -k_{norm}bf$$
 
-$$\frac{n}{c}\frac{\partial b}{\partial \tau} + \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
+$$\frac{n}{c}\frac{\partial b}{\partial \tau} - \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
 
 $$\frac{2}{\Gamma_B}\left(\frac{\partial f}{\partial \tau} + \frac{c}{n}\frac{\partial f}{\partial \zeta}\right) + (1-i\delta)f = gab^*$$
 

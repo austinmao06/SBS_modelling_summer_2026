@@ -246,7 +246,6 @@ def full_form(d=d, zeta_range=zeta_range, dzeta=dzeta, tau_range=tau_range, dtau
 
     return a, b, f, fwhm, total_energy, (E_in, E_out), eff, phi_a, phi_b, phi_f
 
-
 #example usage
 
 sigmas       = [0.5,0.6]
@@ -436,8 +435,8 @@ ac_norm    = 1000.0                                  # J/m^3 -> mJ/m^3
 # ---------------- setup ----------------
 colors   = [COLORS[k] if k < len(COLORS) else plt.cm.tab10(k % 10)
             for k in range(len(TIMES))]
-t_idxs   = [np.argmin(np.abs(times_to_save - T)) for T in TIMES]
-t_actual = [times_to_save[i] for i in t_idxs]
+t_idxs   = [np.argmin(np.abs(compressed_tau - T)) for T in TIMES]
+t_actual = [compressed_tau[i] for i in t_idxs]
 t_idx    = t_idxs[ANNOT_IDX]
 pick     = lambda q: np.asarray(q)[t_idx] if np.ndim(q) else q
 i_target = np.argmin(np.abs(zeta - TARGET))
@@ -517,4 +516,3 @@ if SHOW_ANNOT:
 ax.set_title(title, fontsize=11)
 fig.tight_layout()
 plt.show()
-

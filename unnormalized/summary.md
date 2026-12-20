@@ -10,7 +10,7 @@ Note that the use of kNorm is purely for a simplification of variables, and not 
 
 $$\frac{dE_a}{dz} + \frac{n}{c}\frac{dE_a}{dt} - \frac{i}{2k_a}\nabla_T^2 E_a + \frac{\alpha}{2}E_a = \frac{i\omega_a\gamma_e}{4cn\rho_0}E_b\rho$$
 
-$$-\frac{\partial E_b}{\partial z} + \frac{n}{c}\frac{\partial E_b}{\partial t} + \frac{i}{2k_b}\nabla_T^2 E_b + \frac{\alpha}{2}E_b = \frac{i\omega_b\gamma_e}{4cn\rho_0}E_a\rho^*$$
+$$-\frac{\partial E_b}{\partial z} + \frac{n}{c}\frac{\partial E_b}{\partial t} - \frac{i}{2k_b}\nabla_T^2 E_b + \frac{\alpha}{2}E_b = \frac{i\omega_b\gamma_e}{4cn\rho_0}E_a\rho^*$$
 
 $$-2i\Omega\frac{\partial \rho}{\partial t} - \left(i\Omega\Gamma_B + (\Omega^2 - \Omega_B^2)\right)\rho = \frac{\gamma_e\epsilon_0 k_B^2}{2}E_aE_b^*$$
 
@@ -34,7 +34,7 @@ Let $E_a = E_0 a$, $E_b = E_0 b$, and $\rho = i\rho_0\tilde\rho_0 f$
 
 $$\frac{da}{dz} + \frac{n}{c}\frac{da}{dt} - \frac{i}{2k_a}\nabla_T^2 a = -k_{norm}bf$$
 
-$$-\frac{\partial b}{\partial z} + \frac{n}{c}\frac{\partial b}{\partial t} + \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
+$$-\frac{\partial b}{\partial z} + \frac{n}{c}\frac{\partial b}{\partial t} - \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
 
 $$\frac{\partial \rho}{\partial t} + \left(\frac{\Gamma_B}{2} - \frac{i}{2\Omega}(\Omega^2 - \Omega_B^2)\right)\rho = \frac{i\gamma_e\epsilon_0 k_B^2}{4\Omega}E_aE_b^*$$
 
@@ -54,11 +54,11 @@ $$\frac{\partial}{\partial z} = \frac{\partial}{\partial \zeta}, \qquad \frac{\p
 
 $$\frac{\partial a}{\partial \zeta} + \frac{n}{c}\left(\frac{\partial a}{\partial \tau} + \frac{c}{n}\frac{\partial a}{\partial \zeta}\right) - \frac{i}{2k_a}\nabla_T^2 a = -k_{norm}bf$$
 
-$$-\frac{\partial b}{\partial \zeta} + \frac{n}{c}\left(\frac{\partial b}{\partial \tau} + \frac{c}{n}\frac{\partial b}{\partial \zeta}\right) + \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
+$$-\frac{\partial b}{\partial \zeta} + \frac{n}{c}\left(\frac{\partial b}{\partial \tau} + \frac{c}{n}\frac{\partial b}{\partial \zeta}\right) - \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
 
 $$2\frac{\partial a}{\partial \zeta} + \frac{n}{c}\frac{\partial a}{\partial \tau} - \frac{i}{2k_a}\nabla_T^2 a = -k_{norm}bf$$
 
-$$\frac{n}{c}\frac{\partial b}{\partial \tau} + \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
+$$\frac{n}{c}\frac{\partial b}{\partial \tau} - \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
 
 ## For f:
 
@@ -68,7 +68,7 @@ $$\frac{2}{\Gamma_B}\left(\frac{\partial f}{\partial \tau} + \frac{c}{n}\frac{\p
 
 $$2\frac{\partial a}{\partial \zeta} + \frac{n}{c}\frac{\partial a}{\partial \tau} - \frac{i}{2k_a}\nabla_T^2 a = -k_{norm}bf$$
 
-$$\frac{n}{c}\frac{\partial b}{\partial \tau} + \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
+$$\frac{n}{c}\frac{\partial b}{\partial \tau} - \frac{i}{2k_b}\nabla_T^2 b = k_{norm}af^*$$
 
 $$\frac{2}{\Gamma_B}\left(\frac{\partial f}{\partial \tau} + \frac{c}{n}\frac{\partial f}{\partial \zeta}\right) + (1-i\delta)f = gab^*$$
 

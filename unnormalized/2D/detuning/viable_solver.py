@@ -165,11 +165,11 @@ def viable_solver(d=d, diffraction=True, focusing=True, pump_focusing=False, rad
     ########################################################################################################################################
     #seed: CN half step in tau.  -BK1*b_k-1 + (1+BK2)*b_k - BK3*b_k+1 = BK1*b_k-1 + (1-BK2)*b_k + BK3*b_k+1
     BK1 = np.zeros(Nrad, dtype=complex); BK2 = np.zeros(Nrad, dtype=complex); BK3 = np.zeros(Nrad, dtype=complex)
-    BK2[0] = c_light * dtau * (-1j)/(2*kL*n*drad**2)                  # r = 0 singularity
-    BK3[0] = c_light * dtau * (-1j)/(2*kL*n*drad**2)
-    BK1[1:-1] = (2*rad[1:-1] - drad)*c_light*dtau*(-1j)/(16*n*rad[1:-1]*kL*drad**2)
-    BK2[1:-1] = c_light*dtau*(-1j)/(4*n*kL*drad**2)
-    BK3[1:-1] = (2*rad[1:-1] + drad)*c_light*dtau*(-1j)/(16*n*rad[1:-1]*kL*drad**2)
+    BK2[0] = c_light * dtau * (1j)/(2*kL*n*drad**2)                  # r = 0 singularity
+    BK3[0] = c_light * dtau * (1j)/(2*kL*n*drad**2)
+    BK1[1:-1] = (2*rad[1:-1] - drad)*c_light*dtau*(1j)/(16*n*rad[1:-1]*kL*drad**2)
+    BK2[1:-1] = c_light*dtau*(1j)/(4*n*kL*drad**2)
+    BK3[1:-1] = (2*rad[1:-1] + drad)*c_light*dtau*(1j)/(16*n*rad[1:-1]*kL*drad**2)
     #BK*[-1] = 0: max radius (PEC) row is the identity
     BM = np.zeros((3, Nrad), dtype=complex)
     BM[0, 1:]  = -BK3[:-1]    # upper diagonal — note the shift
@@ -254,7 +254,7 @@ def viable_solver(d=d, diffraction=True, focusing=True, pump_focusing=False, rad
     ########################################################################################################################################
     radial_seed_gaussian = np.exp(-(rad/w0)**2) if radial_seed else np.ones(Nrad)
     zeta_gaussian = np.exp(-np.abs(zeta/sigma)**b_exp)
-    phase_term = np.exp(1j*kL*rad**2/(2*F)) if focusing else np.ones(Nrad)
+    phase_term = np.exp(-1j*kL*rad**2/(2*F)) if focusing else np.ones(Nrad)
     if pump_focusing:
         pump_prof = a0 * np.exp(-(rad/w0)**2) * np.exp(-1j*kL*rad**2/(2*F))   # focused gaussian pump
     elif radial_pump:
