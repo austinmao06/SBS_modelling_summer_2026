@@ -498,8 +498,9 @@ CMAP        = "inferno"
 N_CONTOURS  = 6                  # intensity contours
 NUM_COLOR   = "red"
 ANA_COLOR   = "white"
-N_FRONTS    = 20                 # fronts across the plotted distance (sets the scaled carrier K_vis)
-FRONT_MIN_I = 1e-2               # draw fronts only where intensity > this fraction of the peak at that distance
+USE_REAL_KL = False              # False: K = K_vis (bow exaggerated)   True: K = kL (true, invisible bow)
+N_FRONTS    = 20                 # number of fronts drawn across the plotted distance
+FRONT_MIN_I = 1e-4               # draw fronts only where intensity > this fraction of the peak at that distance
 FRONT_COLOR = "cyan"
 FRONT_LW    = 0.7
 
@@ -528,14 +529,22 @@ def numeric_waist_fn(b, zi):
 numeric_waist = numeric_waist_fn(b, zi)
 z_focus       = time_to_focus * c_light / n          # analytical waist location (m)
 
-# ---- phase fronts ----
+# ---- phase fronts: contour lines of equal angle(z, r) = K*z + arg(b) ----
 if SHOW_PHASEFRONTS:
-    K_vis = 2*np.pi*N_FRONTS/(dist[-1] - dist[0])                      # scaled carrier (rad/m)
-    b_zr  = b[:, zi, :].T                                              # (Nrad, Ntau), same layout as intensities
-    # total field ~ b e^{i k z} (z = distance travelled by the seed), so psi = K_vis*z + arg(b)
-    e_psi = np.exp(1j*K_vis*dist)[None, :] * b_zr / np.maximum(np.abs(b_zr), 1e-300)
+    K_vis = 2*np.pi*N_FRONTS/(dist[-1] - dist[0])                      # scaled carrier (rad/m): exactly N_FRONTS cycles across the plot
+    K     = kL if USE_REAL_KL else K_vis
+
+    arg_b = np.unwrap(np.angle(b[:, zi, :]).T, axis=0)                 # (Nrad, Ntau); remove 2*pi jumps going outward in r
+    arg_b = arg_b - arg_b[0] + np.unwrap(arg_b[0])                     # remove 2*pi jumps along z (on axis)
+    angle = K*dist[None, :] + arg_b                                    # total phase of the seed field (rad)
+
     lit   = intensities >= FRONT_MIN_I*intensities.max(axis=0, keepdims=True)
-    crest = np.where(lit & (e_psi.real > 0), e_psi.imag, np.nan)       # sin(psi) = 0 with cos(psi) > 0 -> psi = 2*pi*m
+    angle = np.where(lit, angle, np.nan)                               # no lines where there is no beam
+
+    # crests are angle = 2*pi*m. K_vis: draw every crest. kL: draw 1 in "every" (~1e7) so that ~N_FRONTS are shown
+    every  = max(1, round(K*(dist[-1] - dist[0])/(2*np.pi*N_FRONTS)))
+    step   = 2*np.pi*every
+    levels = step*np.arange(np.ceil(np.nanmin(angle)/step), np.floor(np.nanmax(angle)/step) + 1)
 
 extent = [dist[0], dist[-1], compressed_rad[0], compressed_rad[-1]]
 
@@ -560,10 +569,10 @@ for row, (ax, rmin, rmax) in enumerate(zip(axes, RAD_MIN, RAD_MAX)):
                    label="Analytical Waist Location (Pure Focusing)")
 
     if SHOW_PHASEFRONTS:
-        ax.contour(dist, compressed_rad, crest, levels=[0],
+        ax.contour(dist, compressed_rad, angle, levels=levels,
                    colors=FRONT_COLOR, linewidths=FRONT_LW, linestyles="--")
         ax.plot([], [], color=FRONT_COLOR, linestyle="--", linewidth=FRONT_LW,
-                label=f"Phase Fronts (carrier scaled to {N_FRONTS} fronts)")
+                label=f"Phase Fronts (real kL, 1 in {every:.1e})" if USE_REAL_KL else "Phase Fronts (scaled carrier)")
 
     if USE_YLIM:
         ax.set_ylim(rmin, rmax)
